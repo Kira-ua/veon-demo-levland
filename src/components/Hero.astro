@@ -1,0 +1,50 @@
+---
+// First screen (concept §5): the scheme of Lviv on a peach field, five orange manes = five kindergartens,
+// the school as a contour mane; on wide screens H1 stands inside the scheme, in the north-west where LEVLAND has no
+// kindergarten. On phones: H1 → one sentence → call button → square scheme. Each mane is an anchor to its card.
+import Mane from "./Mane.astro";
+import CallButton from "./CallButton.astro";
+import { kindergartens, school } from "../data/levland";
+
+const h1 = "Ліцензовані приватні садочки у Львові та Солонці для дітей від 1 до 6 років";
+const pins = [
+  ...kindergartens.map((k) => ({ href: `#${k.id}`, label: k.name, num: String(k.num), pin: k.pin, outline: false, sr: `садочок ${k.num}, ` })),
+  { href: `#${school.id}`, label: school.name, num: "", pin: school.pin, outline: true, sr: "LEVLAND Primary School, " },
+];
+---
+<section id="hero" class="hero" data-rec="UX-R01,UX-R02,SPD-R01,G-R002,MA-R002" aria-labelledby="hero-title">
+  <div class="container hero__field">
+    <div class="hero__intro">
+      <h1 id="hero-title">{h1}</h1>
+      <p class="hero__lead">Працюємо за ліцензією та входимо до програми «єЯсла»; за 8 років у LEVLAND — 500+ випускників.</p>
+      <CallButton withNumber class="hero__cta" rec="UX-R01" />
+    </div>
+
+    <div class="hero__map" data-rec="UX-R02">
+      <svg class="hero__city" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="hero__line hero__line--wide" d="M20 80C37 18 67 33 120 25C173 17 273 24 340 30C407 36 460 60 520 60C580 60 643 27 700 30C757 33 817 48 860 80C903 112 942 158 960 220C978 282 973 380 970 450C967 520 960 585 940 640C920 695 890 747 850 780C810 813 748 832 700 840C652 848 603 817 560 830C517 843 490 900 440 920C390 940 317 957 260 950C203 943 138 922 100 880C62 838 43 780 30 700C17 620 22 503 20 400C18 297 3 142 20 80Z" />
+        <path class="hero__line hero__line--narrow" d="M80 200C108 133 160 107 220 80C280 53 367 40 440 40C513 40 590 60 660 80C730 100 812 117 860 160C908 203 933 273 950 340C967 407 972 497 960 560C948 623 923 677 880 720C837 763 763 800 700 820C637 840 567 843 500 840C433 837 363 823 300 800C237 777 162 753 120 700C78 647 57 563 50 480C43 397 52 267 80 200Z" />
+      </svg>
+      <span class="hero__center" aria-hidden="true"><span class="hero__dot"></span>Центр</span>
+      <ul class="hero__pins" aria-label="Садочки LEVLAND на схемі Львова">
+        {pins.map((p, i) => (
+          <li>
+            <a
+              class:list={["pin", `pin--${p.pin.side}`, { "pin--school": p.outline }]}
+              href={p.href}
+              style={`--x:${p.pin.x};--y:${p.pin.y};--mx:${p.pin.mx};--my:${p.pin.my};--n:${i}`}
+            >
+              <span class="pin__mark">
+                <Mane variant={p.outline ? "outline" : "solid"} class="pin__mane" />
+                {p.num && <span class="pin__num" aria-hidden="true">{p.num}</span>}
+              </span>
+              <span class="pin__name"><span class="visually-hidden">{p.sr}</span>{p.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="hero__note">Схема, не масштаб. Точні адреси — нижче.</p>
+  </div>
+</section>
+

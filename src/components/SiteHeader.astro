@@ -1,0 +1,90 @@
+---
+// Sticky white header (concept §5 «Навигация»): logo, anchors, phone as text, «Подзвонити», EN (future page).
+// Below 75rem: logo, call icon, menu button; the menu opens over the page (focus kept inside, Esc closes).
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, phone, email, socials, soon } from "../data/levland";
+---
+<header class="header" data-rec="UX-R01">
+  <div class="container header__bar">
+    <Logo />
+    <nav class="header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <a class="tel header__tel" href={phone.href}>{phone.display}</a>
+      <CallButton class="header__call" />
+      <FutureLink note={soon} class="header__lang">EN</FutureLink>
+      <a class="header__icon header__icon--call" href={phone.href} aria-label={`Подзвонити ${phone.display}`}>
+        <Icon name="phone" />
+      </a>
+      <button class="header__icon header__menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="menu__top container">
+      <Logo class="menu__logo" />
+      <button class="header__icon menu__close" type="button" aria-label="Закрити меню">
+        <Icon name="close" />
+      </button>
+    </div>
+    <div class="container menu__body">
+      <nav aria-label="Розділи сторінки">
+        <ul class="menu__nav">
+          {nav.map((item) => <li><a href={item.href} data-menu-close>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="menu__contacts">
+        <a class="tel menu__tel" href={phone.href}>{phone.display}</a>
+        <a class="menu__mail" href={email.href}>{email.display}</a>
+        <ul class="menu__social">
+          {socials.slice(0, 2).map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}<span class="visually-hidden">, нова вкладка</span></a></li>)}
+          <li><FutureLink note={soon}>English</FutureLink></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".header__menu-btn");
+  const menu = document.getElementById("menu");
+  const closeBtn = menu?.querySelector<HTMLButtonElement>(".menu__close");
+  if (btn && menu && closeBtn) {
+    const focusables = () =>
+      Array.from(menu.querySelectorAll<HTMLElement>("a[href], button, [tabindex='0']")).filter((el) => el.offsetParent !== null);
+    const open = () => {
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      document.documentElement.classList.add("menu-open");
+      closeBtn.focus();
+    };
+    const close = (returnFocus = true) => {
+      menu.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      document.documentElement.classList.remove("menu-open");
+      if (returnFocus) btn.focus();
+    };
+    btn.addEventListener("click", open);
+    closeBtn.addEventListener("click", () => close());
+    menu.querySelectorAll<HTMLAnchorElement>("[data-menu-close]").forEach((a) => a.addEventListener("click", () => close(false)));
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    window.matchMedia("(min-width: 75rem)").addEventListener("change", (m) => { if (m.matches && !menu.hidden) close(false); });
+  }
+</script>

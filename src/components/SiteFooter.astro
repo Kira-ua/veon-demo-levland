@@ -1,0 +1,28 @@
+---
+// Light compact footer (concept §5): logo to the top, phone, e-mail, profiles, future pages, year.
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { phone, email, socials, futurePages, soon } from "../data/levland";
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo />
+      <p class="footer__copy">© {year} LEVLAND. Мережа приватних садочків і початкова школа у Львові.</p>
+    </div>
+    <div class="footer__contacts">
+      <a class="tel footer__tel" href={phone.href}>{phone.display}</a>
+      <a class="footer__link" href={email.href}>{email.display}</a>
+      <ul class="footer__row" aria-label="Соцмережі">
+        {socials.map((s) => <li><a class="footer__link" href={s.href} target="_blank" rel="noopener">{s.name}<span class="visually-hidden">, нова вкладка</span></a></li>)}
+      </ul>
+    </div>
+    <nav aria-label="Сторінки сайту">
+      <ul class="footer__pages">
+        {futurePages.map((p) => <li><FutureLink note={soon}>{p}</FutureLink></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>
+

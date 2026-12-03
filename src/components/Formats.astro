@@ -1,0 +1,65 @@
+---
+// #formats — the mane as a clock of the day (concept §5.3): 11 petals = 08:00–19:00. Full day fills all 11,
+// the mini-kindergarten 5 (08–13). Two toggle buttons switch one dial. Prices: no figures until the client confirms
+// them (UX-R04, client_decision) — the honest line «уточнимо за телефоном».
+import Mane from "./Mane.astro";
+import CallButton from "./CallButton.astro";
+---
+<section id="formats" class="section formats" aria-labelledby="formats-title">
+  <div class="container formats__grid">
+    <div class="formats__dial-col">
+      <div class="formats__tabs" role="group" aria-label="Показати на гриві">
+        <button type="button" class="formats__tab" aria-pressed="true" data-hours="11" data-end="19:00">Повний день</button>
+        <button type="button" class="formats__tab" aria-pressed="false" data-hours="5" data-end="13:00">Міні-садочок</button>
+      </div>
+      <figure class="formats__dial" data-dial>
+        <Mane variant="dial" filled={11} />
+        <figcaption class="formats__center">
+          <span class="formats__hours" data-dial-hours>11</span>
+          <span class="formats__span">годин<br />08:00–<span data-dial-end>19:00</span></span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="formats__text">
+      <h2 id="formats-title">Графік і формати</h2>
+      <dl class="formats__list">
+        <div><dt>Повний день</dt><dd class="formats__time">08:00–19:00</dd></div>
+        <div><dt>Міні-садочок</dt><dd class="formats__time">08:00–13:00</dd></div>
+        <div><dt>Садочок вихідного дня</dt><dd>Години — за телефоном</dd></div>
+        <div><dt>Групи неповного дня</dt><dd>Години — за телефоном</dd></div>
+        <div><dt>Вік</dt><dd class="formats__time">від 1 до 6 років</dd></div>
+      </dl>
+      <div class="formats__price">
+        <p>Вартість залежить від локації та формату — уточнимо за телефоном.</p>
+        <CallButton label="Подзвонити, щоб обрати формат" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Effect 3: the dial fills petal by petal once it is in view; the toggles repaint it (11 ↔ 5 hours).
+  const dial = document.querySelector<HTMLElement>("[data-dial]");
+  if (dial) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) dial.classList.add("is-visible");
+    else {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { dial.classList.add("is-visible"); io.disconnect(); }
+      }, { threshold: 0.1 });
+      io.observe(dial);
+    }
+    const fills = Array.from(dial.querySelectorAll<SVGElement>(".mane__fill"));
+    const hoursEl = dial.querySelector<HTMLElement>("[data-dial-hours]");
+    const endEl = dial.querySelector<HTMLElement>("[data-dial-end]");
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".formats__tab"));
+    tabs.forEach((tab) => tab.addEventListener("click", () => {
+      const hours = Number(tab.dataset.hours);
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+      fills.forEach((f, i) => f.classList.toggle("is-off", i >= hours));
+      if (hoursEl) hoursEl.textContent = String(hours);
+      if (endEl) endEl.textContent = tab.dataset.end ?? "";
+    }));
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+// Phone bottom bar «Подзвонити | Локації» (concept §5, UX §6): appears after the first screen, replaces the old widget,
+// never covers the footer (the page gets the same bottom padding). Needs scripting; without it the header call icon remains.
+import Icon from "./Icon.astro";
+import { phone } from "../data/levland";
+---
+<div class="bar" data-rec="UX-R01,G-R002,MA-R002" aria-hidden="true" inert>
+  <a class="bar__item bar__item--call" href={phone.href}><Icon name="phone" /><span>Подзвонити</span></a>
+  <a class="bar__item" href="#locations"><span>Локації</span></a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>(".bar");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(([e]) => {
+      const show = !!e && !e.isIntersecting && e.boundingClientRect.top < 0;
+      bar.classList.toggle("is-shown", show);
+      bar.toggleAttribute("inert", !show);
+      bar.setAttribute("aria-hidden", String(!show));
+    });
+    io.observe(hero);
+  }
+</script>

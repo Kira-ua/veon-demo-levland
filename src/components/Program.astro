@@ -1,0 +1,38 @@
+---
+// #program — the directions set as one large "text picture" (concept §5.5), the mane as the separator; languages on a
+// separate plate; the real Instagram profile for how lessons go. No invented photos.
+import Mane from "./Mane.astro";
+import { socials } from "../data/levland";
+const directions = [
+  "природничі науки",
+  "інженерне мислення",
+  "читання й письмо",
+  "логіка й математика",
+  "мистецтво й музика",
+  "кулінарія",
+  "фінансова грамотність",
+  "підготовка до школи",
+  "LEGO-конструювання",
+];
+const instagram = socials[0];
+---
+<section id="program" class="section program" data-rec="UX-R06" aria-labelledby="program-title">
+  <div class="container program__grid">
+    <div class="program__main">
+      <h2 id="program-title">Програма: STEM, англійська і польська</h2>
+      <p class="program__lead">STEM-освіта і близько 17 напрямів, серед них:</p>
+      <ul class="program__cloud">
+        {directions.map((d) => (
+          <><li>{d.split(" ").slice(0, -1).join(" ")}{d.includes(" ") ? " " : ""}<span class="program__tail">{d.split(" ").slice(-1)[0]}<span class="program__sep" aria-hidden="true"><Mane /></span></span></li>{" "}</>
+        ))}
+        <li class="program__more">та інші</li>
+      </ul>
+    </div>
+    <aside class="program__langs" aria-labelledby="program-langs">
+      <h3 id="program-langs">Англійська і польська</h3>
+      <p>Мови — за власними посібниками LEVLAND.</p>
+      <a class="link program__ig" href={instagram.href} target="_blank" rel="noopener">Як проходять заняття — в Instagram<span class="visually-hidden">, нова вкладка</span></a>
+    </aside>
+  </div>
+</section>
+

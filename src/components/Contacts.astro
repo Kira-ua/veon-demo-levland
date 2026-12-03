@@ -1,0 +1,38 @@
+---
+// #contacts — «Як почати» as one sentence, the number as the largest text after H1, e-mail, six addresses with routes,
+// social profiles. Only real channels from client.json; no form.
+import RouteLink from "./RouteLink.astro";
+import { phone, email, socials, kindergartens, school } from "../data/levland";
+const places = [
+  ...kindergartens.map((k) => ({ title: k.title, address: `${k.address}, ${k.locality}`, map: k.map })),
+  { title: school.title, address: `${school.address}, ${school.locality}`, map: school.map },
+];
+---
+<section id="contacts" class="section contacts" data-rec="UX-R01" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__main">
+      <h2 id="contacts-title">Як почати і контакти</h2>
+      <p class="contacts__start">Подзвоніть — домовимося про огляд садочка поруч із вами, а перший тиждень дитина проходить адаптацію.</p>
+      <a class="contacts__phone" href={phone.href}>{phone.display}</a>
+      <a class="link contacts__mail" href={email.href}>{email.display}</a>
+      <ul class="contacts__social" aria-label="Соцмережі LEVLAND" data-rec="S-R012">
+        {socials.map((s) => (
+          <li><a class="link" href={s.href} target="_blank" rel="noopener">{s.name}<span class="visually-hidden">, нова вкладка</span></a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="contacts__places">
+      <h3 class="contacts__places-title">Адреси</h3>
+      <ul>
+        {places.map((p) => (
+          <li class="place">
+            <span class="place__title">{p.title}</span>
+            <span class="place__address">{p.address}</span>
+            <RouteLink href={p.map} place={p.title} variant="link" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+

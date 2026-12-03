@@ -1,0 +1,81 @@
+/* Hallmark · theme: custom · idea: "Грива левеня — одинадцять годин турботи: п’ять грив на схемі Львова" · vibe: "теплий, ясний, дорослий, помаранчевий, міський" · paper #FFFFFF · accent #FE570B · faces Ysabeau Infant / Mulish · hero: H1 усередині схеми Львова з п’ятьма гривами-маркерами · posture light/grotesk-heavy/warm · surface: absolute */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (no client photos in the demo), answered with the mane mark carrying every block and the city scheme as the first screen */
+/* Hallmark · waive 7b · --color-bg #FFFFFF · the approved concept (§5 Look, §8.3) sets a pure white ground on purpose: it parts from the cream of the current site and the orange field of m.Kids; warmth comes from the peach surface #FFF1E8 and brown text */
+/* Hallmark · answered F4 · .btn--dark is the call button only on the orange school band, where the orange primary would vanish; one filled call action per block */
+/* Hallmark · waive 39b · .btn 56px · the approved concept (§8.10) sets the call button at 56 px: the one target action, pressed by parents on phones */
+/* Hallmark · waive 80 · figure.formats__dial, div.school__mark · not an illustration: the mane is the LEVLAND logo mark (concept §4, §8.10 «єдиний декоративний елемент»); the dial is a labelled chart of the day, 11 petals = 11 hours 08:00–19:00 */
+/* Hallmark · waive 11 · hover scale(1.06) on .pin and .loc mane · two different elements (scheme pin, location plate mark), one hover signal each: the mane turns 15° as concept §8.5 effect 4 */
+/* Hallmark · answered F19 · four weights = two per family, fixed by the concept (§8.3): Ysabeau Infant 800/900 for display, Mulish 400/700 for text */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts; §8.3 and §8.10). One token system for the whole site. */
+:root {
+  /* colour */
+  --color-bg: #FFFFFF;
+  --color-surface: #FFF1E8;
+  --color-text: #2A1E19;
+  --color-muted: #6B5B53;
+  --color-accent: #FE570B;
+  --color-on-accent: #2A1E19;
+  --color-accent-ink: #2A1E19;
+  --color-link: #B83A00;
+  --color-dark: #2A1E19;
+  --color-on-dark: #FFF1E8;
+  --color-on-dark-muted: #C9B6AA;
+  --color-line: #EADDD3;
+  --color-control: #8A766B;
+  --color-focus: #2A1E19;
+  --color-focus-on-dark: #FFF1E8;
+
+  /* type */
+  --font-display: "Ysabeau Infant", "Ysabeau Fallback", system-ui, sans-serif;
+  --font-body: "Mulish", "Mulish Fallback", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-18: 1.125rem;
+  --fs-22: 1.375rem;
+  --fs-28: 1.75rem;
+  --fs-44: 2.75rem;
+  --fs-72: 4.5rem;
+  --fs-h1: clamp(2.25rem, 5vw, 4.5rem);
+  --fs-h2: clamp(1.875rem, 3.2vw, 2.75rem);
+  --fs-phone: clamp(1.75rem, calc((100vw - 2.5rem) / 10.5), 4.5rem);
+  --lh-display: 1.02;
+  --lh-tight: 1.2;
+  --lh-text: 1.55;
+  --w-text: 400;
+  --w-strong: 700;
+  --w-display: 800;
+  --w-display-heavy: 900;
+
+  /* space: rhythm 8 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+  --space: 1.25rem;
+  --section-y: var(--s-5);
+  --gutter: 1.5rem;
+  --container: 1280px;
+
+  /* shape */
+  --radius: 14px;
+  --radius-plate: 24px;
+  --radius-field: 32px;
+  --border: 2px;
+  --tap: 44px;
+  --btn-h: 56px;
+  --header-h: 60px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 360ms;
+  --dur-fast: 180ms;
+  --dur-flash: 700ms;
+}
+@media (min-width: 64rem) {
+  :root {
+    --space: 2.5rem;
+    --section-y: var(--s-6);
+    --header-h: 72px;
+  }
+}

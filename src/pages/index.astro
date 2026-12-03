@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import Locations from "../components/Locations.astro";
+import Formats from "../components/Formats.astro";
+import Care from "../components/Care.astro";
+import Program from "../components/Program.astro";
+import School from "../components/School.astro";
+import Contacts from "../components/Contacts.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import BottomBar from "../components/BottomBar.astro";
+import { phone, email, socials, kindergartens, school } from "../data/levland";
+
+const title = "Ліцензований приватний дитячий садок у Львові — LEVLAND";
+const description = "Приватні садочки LEVLAND у Львові та Солонці для дітей 1–6 років: п’ять адрес з укриттями, повний день 08:00–19:00 і міні-садочок. Запис на огляд";
+
+// Structured data (concept §8.6): organisation + 5 × ChildCare + ElementarySchool. Coordinates come in the full site.
+const telephone = phone.href.replace("tel:", "");
+const address = (street: string, locality: string) => ({
+  "@type": "PostalAddress",
+  streetAddress: street,
+  addressLocality: locality.includes("Солонка") ? "Солонка" : "Львів",
+  addressRegion: "Львівська область",
+  addressCountry: "UA",
+});
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "#org",
+      name: "LEVLAND",
+      telephone,
+      email: email.display,
+      sameAs: socials.map((s) => s.href),
+    },
+    ...kindergartens.map((k) => ({
+      "@type": "ChildCare",
+      name: k.title,
+      telephone,
+      address: address(k.address, k.locality),
+      parentOrganization: { "@id": "#org" },
+    })),
+    {
+      "@type": "ElementarySchool",
+      name: school.title,
+      address: address(school.address, school.locality),
+      parentOrganization: { "@id": "#org" },
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="UX-R08,UX-R09,SPD-R03,SPD-R05,SEO-R14,G-R003">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <SiteHeader slot="header" />
+  <Hero />
+  <Locations />
+  <Formats />
+  <Care />
+  <Program />
+  <School />
+  <Contacts />
+  <SiteFooter slot="footer" />
+  <BottomBar slot="footer" />
+</Base>

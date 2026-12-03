@@ -1,0 +1,18 @@
+---
+// The one target action of the site: a phone call. Same label everywhere (UX §10.7).
+import Icon from "./Icon.astro";
+import { phone } from "../data/levland";
+interface Props {
+  variant?: "primary" | "dark" | "outline";
+  label?: string;
+  withNumber?: boolean;
+  block?: boolean;
+  rec?: string;
+  class?: string;
+}
+const { variant = "primary", label = "Подзвонити", withNumber = false, block = false, rec, class: cls } = Astro.props;
+---
+<a class:list={["btn", `btn--${variant}`, { "btn--block": block }, cls]} href={phone.href} data-rec={rec}>
+  <span class="btn__ico"><Icon name="phone" /></span>
+  <span>{label}{withNumber && <span class="btn__num"> {phone.display}</span>}</span>
+</a>

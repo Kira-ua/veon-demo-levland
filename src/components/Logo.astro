@@ -1,0 +1,14 @@
+---
+// Client logo: raster cut from the client's own homepage screenshot (audit/screens/home-mobile-fold.png), transparent
+// background, until the client sends the vector file. Always leads to the top of this page.
+import { asset } from "../data/levland";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<a class:list={["logo", cls]} href="#top">
+  <picture>
+    <source srcset={asset("img/levland-logo.webp")} type="image/webp" />
+    <img src={asset("img/levland-logo.png")} width="248" height="92" alt="LEVLAND, на початок сторінки" decoding="async" />
+  </picture>
+</a>
+

@@ -1,0 +1,38 @@
+---
+// The LEVLAND mane: 11 petals around a disc, one petal per hour of the full day 08:00–19:00 (design/concept.md §4).
+// variant "solid" — orange marker; "outline" — contour (school); "dial" — schedule: outline petals plus fill layers
+// that the formats block switches (data-hour 0..10). Always decorative: meaning is carried by the text next to it.
+interface Props {
+  variant?: "solid" | "outline" | "dial";
+  class?: string;
+  /** dial only: how many petals are filled without scripting */
+  filled?: number;
+}
+const { variant = "solid", class: cls, filled = 11 } = Astro.props;
+const petals = Array.from({ length: 11 }, (_, i) => (i * 360) / 11);
+---
+<svg class:list={["mane", `mane--${variant}`, cls]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <g class="mane__petals">
+    {petals.map((deg) => (
+      <ellipse class="mane__petal" cx="50" cy="21" rx="11.5" ry="17" transform={`rotate(${deg} 50 50)`} />
+    ))}
+  </g>
+  {variant !== "solid" && (
+    <g class="mane__cover">
+      {petals.map((deg) => (
+        <ellipse cx="50" cy="21" rx="11.5" ry="17" transform={`rotate(${deg} 50 50)`} />
+      ))}
+    </g>
+  )}
+  {variant === "dial" && (
+    <g class="mane__fills">
+      {petals.map((deg, i) => (
+        <g transform={`rotate(${deg} 50 50)`}>
+          <ellipse class:list={["mane__fill", { "is-off": i >= filled }]} data-hour={i} cx="50" cy="21" rx="11.5" ry="17" style={`--i:${i}`} />
+        </g>
+      ))}
+    </g>
+  )}
+  <circle class="mane__disc" cx="50" cy="50" r="25" />
+</svg>
+

@@ -1,0 +1,25 @@
+---
+// #school — full-width orange band (concept §5.6): another kind of block, same brand. Dark text on orange (5.07:1).
+import Mane from "./Mane.astro";
+import CallButton from "./CallButton.astro";
+import RouteLink from "./RouteLink.astro";
+import FutureLink from "./FutureLink.astro";
+import { school, kindergartens, soon } from "../data/levland";
+const pasichna = kindergartens.find((k) => k.id === "location-pasichna");
+---
+<section id="school" class="section school on-accent" data-rec="UX-R07" aria-labelledby="school-title">
+  <div class="container school__grid">
+    <div class="school__mark" aria-hidden="true"><Mane variant="outline" /></div>
+    <div class="school__text">
+      <h2 id="school-title">Після садочка — початкова школа LEVLAND</h2>
+      <p class="school__lead">{school.title}: 1–4 класи.</p>
+      <p>{school.address}, {school.locality} — поруч із садочком на Пасічній ({pasichna?.address}).</p>
+      <div class="school__actions">
+        <CallButton variant="dark" />
+        <RouteLink href={school.map} place={school.title} />
+      </div>
+      <FutureLink note={soon} class="school__more">Детальніше про школу</FutureLink>
+    </div>
+  </div>
+</section>
+

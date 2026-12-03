@@ -1,0 +1,43 @@
+---
+// #locations — the signpost column (concept §5.2): one wide peach plate per kindergarten, the same numbered mane as
+// on the scheme, address and direction, «Подзвонити» (main) and «Маршрут» (Google Maps by address).
+import Mane from "./Mane.astro";
+import CallButton from "./CallButton.astro";
+import RouteLink from "./RouteLink.astro";
+import FutureLink from "./FutureLink.astro";
+import { kindergartens, soon } from "../data/levland";
+---
+<section id="locations" class="section locations" data-rec="UX-R03" aria-labelledby="locations-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="locations-title">П’ять садочків LEVLAND у Львові та Солонці</h2>
+      <p class="section__lead">У кожному садочку — сучасне укриття, спальні місця, ігрові зони й місце для прийому їжі.</p>
+    </div>
+    <ol class="locations__list">
+      {kindergartens.map((k) => (
+        <li>
+          <article class="loc" id={k.id} aria-labelledby={`${k.id}-name`}>
+            <div class="loc__name">
+              <span class="loc__mark" aria-hidden="true">
+                <Mane />
+                <span class="loc__num">{k.num}</span>
+              </span>
+              <h3 id={`${k.id}-name`}><span class="visually-hidden">LEVLAND </span>{k.name}</h3>
+            </div>
+            <div class="loc__info">
+              <p class="loc__address">{k.address}, {k.locality}</p>
+              <p class="loc__dir">{k.direction}</p>
+              <p class="loc__note">Вільні місця та вартість — за телефоном.</p>
+              <FutureLink note={soon} class="loc__more">Детальніше про садочок</FutureLink>
+            </div>
+            <div class="loc__actions">
+              <CallButton block />
+              <RouteLink href={k.map} place={k.title} block />
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+

@@ -1,0 +1,28 @@
+---
+// #care — dark block (concept §5.4): concrete care facts in large type, each with a small orange mane. No icons, no carousel.
+import Mane from "./Mane.astro";
+const facts = [
+  "П’ятиразове харчування",
+  "Безлактозне й безглютенове меню",
+  "Власні кухні",
+  "Медсестра",
+  "Відеонагляд",
+  "Щоденні фотозвіти",
+  "Укриття в кожній локації",
+  "Тиждень адаптації для нових дітей",
+];
+---
+<section id="care" class="section care on-dark" data-rec="UX-R05,UX-R06" aria-labelledby="care-title">
+  <div class="container">
+    <div class="section__head care__head">
+      <h2 id="care-title">Що оточує дитину щодня</h2>
+      <p class="care__lead">Ліцензовані садочки, що працюють за всіма державними вимогами.</p>
+    </div>
+    <ul class="care__list">
+      {facts.map((f) => (
+        <li><span class="care__mark"><Mane /></span><span>{f}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+

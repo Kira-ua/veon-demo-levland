@@ -1,0 +1,16 @@
+---
+// Route to an address in Google Maps (search by address), new tab, announced to screen readers.
+import Icon from "./Icon.astro";
+interface Props { href: string; place: string; variant?: "outline" | "link"; block?: boolean; class?: string; }
+const { href, place, variant = "outline", block = false, class: cls } = Astro.props;
+---
+<a
+  class:list={[variant === "outline" ? ["btn", "btn--outline", { "btn--block": block }] : "route-link link", cls]}
+  href={href}
+  target="_blank"
+  rel="noopener"
+>
+  <Icon name="route" />
+  <span>Маршрут<span class="visually-hidden"> до {place}, Google Карти, нова вкладка</span></span>
+</a>
+
